@@ -14,3 +14,5 @@ RUN	apt-get update && \
 	ca-certificates \
 	unzip && \
 	rm -rf /var/lib/apt/lists/*
+
+COPY	conf/www.conf /etc/php/8.2/fpm/pool.d/www.conf
