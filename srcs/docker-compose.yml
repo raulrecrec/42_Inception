@@ -1,0 +1,23 @@
+name: inception
+
+services:
+  mariadb:
+    image: mariadb:inception
+    build: ./requirements/mariadb
+    env_file: .env
+    secrets:
+      - db_password
+    volumes:
+      - db_data:/var/lib/mysql
+
+secrets:
+  db_password:
+    file: ../secrets/db_password.txt
+
+volumes:
+  db_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/rexposit/data/mariadb
