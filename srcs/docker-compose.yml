@@ -9,6 +9,15 @@ services:
       - db_password
     volumes:
       - db_data:/var/lib/mysql
+    restart: unless-stopped
+    networks:
+      - inception_net
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "--protocol=tcp", "--host=127.0.0.1", "ping", "--silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
 
 secrets:
   db_password:
@@ -21,3 +30,7 @@ volumes:
       type: none
       o: bind
       device: /home/rexposit/data/mariadb
+
+networks:
+  inception_net:
+    driver: bridge
