@@ -34,6 +34,23 @@ services:
     depends_on:
       mariadb:
         condition: service_healthy
+  nginx:
+    image: nginx:inception
+    build: ./requirements/nginx
+    ports:
+      - "443:443"
+    volumes:
+      - wp_data:/var/www/html:ro
+    secrets:
+      - source: nginx_crt
+        target: nginx.crt
+      - source: nginx_key
+        target: nginx.key
+    restart: unless-stopped
+    networks:
+      - inception_net
+    depends_on:
+      - wordpress
 
 secrets:
   db_password:
@@ -42,6 +59,10 @@ secrets:
     file: ../secrets/wp_admin_password.txt
   wp_user_password:
     file: ../secrets/wp_user_password.txt
+  nginx_crt:
+    file: ../secrets/nginx.crt
+  nginx_key:
+    file: ../secrets/nginx.key
 
 volumes:
   db_data:
