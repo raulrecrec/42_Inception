@@ -159,10 +159,11 @@ Do not delete those host directories when you intend to keep the site.
 
 On an empty MariaDB data directory, `srcs/requirements/mariadb/tools/init.sh`
 installs the database system tables. If its `.inception_initialized` marker is
-absent, it starts a temporary server without network access, reads
-`db_password`, creates the configured database and `MYSQL_USER` account,
-grants that account access, shuts the temporary server down, writes the
-marker, and starts the normal server. The healthcheck probes MariaDB over TCP.
+absent, it reads `db_password` and runs `mariadbd --bootstrap --skip-networking`
+to create the configured database and `MYSQL_USER` account and grant access.
+Bootstrap exits after executing the SQL. The script then writes the marker and
+replaces itself with the normal foreground server. The healthcheck probes
+MariaDB over TCP.
 
 The WordPress entrypoint (`srcs/requirements/wordpress/tools/init.sh`) downloads
 WordPress if its files are missing, creates `wp-config.php` if missing, and
